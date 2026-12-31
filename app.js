@@ -335,7 +335,7 @@ async function translate(t) {
 }
 const keep = l => Cards.update(l) || Store.setWord({ t: l.t, ruby: l.ruby ? l.ruby : null, read: l.read || '', also: l.also || '', info: l.info || '', th: l.th || '', en: l.en || l.senses?.[0] || '', senses: l.senses || [], note: l.note || '', look: l.look || '', parts: l.parts || [], from: bk?.title || '', at: Date.now() }).catch(e => note(e.message));
 // ---------- flash cards
-Cards.init({ el, note: t => note(t), ruby: rubyNodes, say: (t, r) => sayRow(t, r), hush: () => Speak.stop(), side: id => books.find(b => b.id === id)?.ff === 'en' ? 'en' : 'th', current: () => look, leave: closeLook, back: w => { if (w === 'home') drawBooks() } });
+Cards.init({ el, note: t => note(t), ruby: rubyNodes, say: (t, r) => sayRow(t, r), hush: () => Speak.stop(), side: id => books.find(b => b.id === id)?.ff === 'en' ? 'en' : 'th', current: () => look, leave: closeLook, back: w => { if (w === 'home') drawBooks() }, read: id => openBook(id) });
 // On a phone the panel covers the lower half, so lift the line being read above it
 function reveal(l) { if (innerWidth >= 900 || !l.rect) return; const st = $('stage'); st.style.paddingBottom = '50vh'; requestAnimationFrame(() => { if (look !== l) return; const sel = getSelection(); if (sel.rangeCount && !sel.isCollapsed) l.rect = sel.getRangeAt(0).getBoundingClientRect(); else { const m = document.querySelector('.now'); if (!m) return; l.rect = m.getBoundingClientRect() } const top = $('side').getBoundingClientRect().top; if (l.rect.bottom > top - 16) st.scrollBy({ top: l.rect.bottom - top + 40 }) }) }
 
